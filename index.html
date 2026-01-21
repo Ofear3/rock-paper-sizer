@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:#fff;
+}
+
+.game-box{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding:30px;
+    border-radius:16px;
+    width:100%;
+    max-width:420px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.game-box h1{
+    margin-bottom:10px;
+    font-size:2rem;
+}
+
+.subtitle{
+    font-size:0.9rem;
+    opacity:0.9;
+    margin-bottom:25px;
+}
+
+.score-board{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:25px;
+    background:rgba(0,0,0,0.25);
+    padding:15px;
+    border-radius:12px;
+}
+
+.score h3{
+    font-size:1rem;
+    margin-bottom:5px;
+}
+
+.score span{
+    font-size:1.4rem;
+    font-weight:bold;
+}
+
+.choices{
+    display:flex;
+    justify-content:space-between;
+    gap: 15px;
+    margin-bottom:25px;
+}
+
+.choice{
+    flex:1;
+    background:rgba(255,255,255,0.2);
+    border-radius:12px;
+    padding:20px 0;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:1.1rem;
+}
+
+.choice:hover{
+    background:#fff;
+    color:#333;
+    transform:translateY(-5px);
+}
+
+.result{
+    font-size:1.1rem;
+    font-weight:500;
+    min-height:30px;
+}
+
+button{
+    padding:5px 20px;
+    margin:5px;
+    border: none;
+    border-radius: 10px;
+    background-color: rgb(255, 53, 53);
+    color:white;
+    font-size: 18px;
+    transition:transform 0.3s ease;
+}
+button:hover{
+    transform: scale(1.1);
+    background-color: darkred;
+}
+
+/* ===== Footer CSS ===== */
+.footer{
+    margin-top:40px;
+    padding:20px 10px;
+    text-align:center;
+    background:rgba(0,0,0,0.25);
+    backdrop-filter: blur(8px);
+    border-radius:14px;
+}
+
+.footer p{
+    font-size:0.9rem;
+    margin-bottom:8px;
+    opacity:0.85;
+}
+
+.footer a{
+    display:inline-block;
+    text-decoration:none;
+    color:#fff;
+    font-weight:600;
+    padding:8px 18px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#c602f7,#700c79);
+    transition:0.3s ease;
+}
+
+.footer a:hover{
+    background:linear-gradient(135deg,#84b6ef,#0479ef);
+    transform:translateY(-3px);
+    box-shadow:0 6px 15px rgba(249, 249, 3, 0.422);
+}
+
+@media(max-width:480px){
+    .game-box{
+        margin:5px;
+        padding:25px 20px;
+    }
+
+    .choices{
+        flex-direction:column;
+    }
+
+    .choice{
+        margin: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="game-box">
+    <h1>Rock Paper Scissors</h1>
+    <p class="subtitle">Choose your move</p>
+
+    <div class="score-board">
+        <div class="score">
+            <h3>You</h3>
+            <span id="userScore">0</span>
+        </div>
+        <div class="score">
+            <h3>Computer</h3>
+            <span id="computerScore">0</span>
+        </div>
+    </div>
+
+    <div class="result" id="result">
+        Make your first move!
+    </div>
+
+    <div class="choices">
+        <div class="choice" id="rock">✊ Rock</div>
+        <div class="choice" id="paper">✋ Paper</div>
+        <div class="choice" id="scissors">✌ Scissors</div>
+    </div>
+
+    <button id="reset">Reset</button>
+
+    <footer class="footer">
+        <p>© 2026 | Mohammad Saif</p>
+        <a href="https://github.com/ofear3" target="_blank">Follow me on GitHub</a>
+    </footer>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
